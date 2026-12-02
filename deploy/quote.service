@@ -9,7 +9,9 @@ Type=simple
 User=quote
 Group=quote
 ExecStart=/usr/local/bin/quote
-Environment=QUOTE_ADDR=:8081
+Environment=QUOTE_ADDR=:8080
+Environment=QUOTE_DB=/var/lib/quote/quote.db
+StateDirectory=quote
 Restart=on-failure
 RestartSec=3
 

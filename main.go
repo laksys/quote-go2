@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"quote/internal/api"
+	"quote/internal/store"
 )
 
 func main() {
@@ -19,7 +20,20 @@ func main() {
 	}))
 	slog.SetDefault(logger)
 
-	srv := api.NewServer(logger)
+	dbPath := os.Getenv("QUOTE_DB")
+	if dbPath == "" {
+		dbPath = "quote.db"
+	}
+
+	st, err := store.Open(dbPath)
+	if err != nil {
+		logger.Error("failed to open database", "error", err, "path", dbPath)
+		os.Exit(1)
+	}
+	defer st.Close()
+	logger.Info("database opened", "path", dbPath)
+
+	srv := api.NewServer(logger, st)
 
 	addr := os.Getenv("QUOTE_ADDR")
 	if addr == "" {

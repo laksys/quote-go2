@@ -8,6 +8,11 @@
 *.test
 coverage.out
 
+# Local SQLite database
+*.db
+*.db-wal
+*.db-shm
+
 # Editor / IDE
 .idea/
 .vscode/

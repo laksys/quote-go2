@@ -17,7 +17,7 @@ fi
 
 echo "==> Building ${SERVICE_NAME}"
 cd "${PROJECT_DIR}"
-CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "${PROJECT_DIR}/${SERVICE_NAME}" .
+CGO_ENABLED=1 go build -trimpath -ldflags="-s -w" -o "${PROJECT_DIR}/${SERVICE_NAME}" .
 
 echo "==> Installing binary to ${BINARY_PATH}"
 ${SUDO} install -Dm0755 "${PROJECT_DIR}/${SERVICE_NAME}" "${BINARY_PATH}"

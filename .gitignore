@@ -1,0 +1,20 @@
+# Compiled binary
+/quote
+/bin/
+
+# Go build/test artifacts
+*.exe
+*.out
+*.test
+coverage.out
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+
+# OS files
+.DS_Store
+
+# Environment files
+.env

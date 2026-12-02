@@ -21,8 +21,13 @@ func main() {
 
 	srv := api.NewServer(logger)
 
+	addr := os.Getenv("QUOTE_ADDR")
+	if addr == "" {
+		addr = ":8080"
+	}
+
 	httpServer := &http.Server{
-		Addr:              ":8080",
+		Addr:              addr,
 		Handler:           srv,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
